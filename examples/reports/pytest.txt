@@ -1,0 +1,5 @@
+test_main.py::test_start PASSED
+test_main.py::test_switch PASSED
+test_main.py::test_list PASSED
+3 passed in 0.42s
+exit_code: 0

@@ -1,0 +1,29 @@
+# HandoffCheck example spec — a small passing delivery.
+# Run from the repo root:  handoffcheck check examples/example-spec.yaml
+#
+# Paths are resolved relative to this file's directory (examples/).
+handoffcheck: 1
+deliverable:
+  name: demo-app release 0.1.0
+  claims: [connected, executed]
+  # Everything below must be newer than this timestamp.
+  last_edit_at: 2026-12-01T09:00:00+08:00
+  files:
+    - path: app/main.py
+      must_exist: true
+      non_empty: true
+      must_be_newer_than_last_edit: true
+    - path: app/config.json
+      must_exist: true
+      json_required_keys: [port, host]
+  test_report:
+    path: reports/pytest.txt
+    must_exist: true
+    must_be_newer_than_last_edit: true
+    must_contain: ["3 passed"]
+    exit_code: 0
+  runtime_evidence_log:
+    log_file: logs/run-2026-12-06.txt
+    must_contain: ["connected to 127.0.0.1:9097"]
+  connection:
+    must_contain: ["connected to 127.0.0.1:9097"]

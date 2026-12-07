@@ -1,0 +1,21 @@
+# Failing example — case 6 (NSFC node switch) in miniature.
+# The offline tests all pass and the files exist, but the claim
+# "connected" has no runtime evidence log behind it: the real
+# connection was never proven. HandoffCheck fails this spec.
+# Run from the repo root:  handoffcheck check examples/failing-nsfc-spec.yaml
+# With the rule off it passes:  handoffcheck check --no-evidence-log examples/failing-nsfc-spec.yaml
+handoffcheck: 1
+deliverable:
+  name: nsfc node switch v5 (failing example — case 6)
+  claims: [connected]
+  last_edit_at: 2026-12-01T09:00:00+08:00
+  files:
+    - path: app/main.py
+      must_exist: true
+  test_report:
+    path: reports/pytest.txt
+    must_exist: true
+    must_be_newer_than_last_edit: true
+    must_contain: ["3 passed"]
+    exit_code: 0
+  # NOTE: no runtime_evidence_log — that is the whole failure.

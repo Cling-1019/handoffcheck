@@ -1,0 +1,6 @@
+started_at: 2026-12-06T11:00:00+08:00
+command: python app/main.py --list
+listening on 127.0.0.1:9097
+connected to 127.0.0.1:9097
+2 nodes switched OK
+exit_code: 0

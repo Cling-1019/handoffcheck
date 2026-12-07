@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoffcheck"
+version = "0.1.0"
+description = "Verify that an agent's 'done' actually happened — a delivery checker for multi-agent handoffs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+handoffcheck = "handoffcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
